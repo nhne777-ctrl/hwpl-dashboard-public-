@@ -9,16 +9,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --navy:#0f172a;--slate:#475569;--muted:#94a3b8;
-  --border:#e2e8f0;--bg:#f1f5f9;--card:#fff;
-  --blue:#2563eb;--blue-l:#dbeafe;--blue-d:#1d4ed8;
-  --green:#16a34a;--green-l:#dcfce7;
-  --red:#dc2626;--red-l:#fee2e2;
-  --amber:#d97706;--amber-l:#fef3c7;
-  --font:'Noto Sans KR',sans-serif;
-  --mono:'DM Mono',monospace;
-}
+:root{--navy:#0f172a;--slate:#475569;--muted:#94a3b8;--border:#e2e8f0;--bg:#f1f5f9;--card:#fff;--blue:#2563eb;--blue-l:#dbeafe;--blue-d:#1d4ed8;--green:#16a34a;--green-l:#dcfce7;--red:#dc2626;--red-l:#fee2e2;--amber:#d97706;--amber-l:#fef3c7;--font:'Noto Sans KR',sans-serif;--mono:'DM Mono',monospace;}
 body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:100vh}
 .hdr{background:var(--navy);padding:0 28px;height:60px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;box-shadow:0 2px 12px rgba(0,0,0,.3)}
 .hdr-l{display:flex;align-items:center;gap:12px}
@@ -45,9 +36,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:1
 .kpi-foot{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .kpi-sub{font-size:11px;color:var(--muted)}
 .badge{font-size:11px;font-weight:700;padding:2px 9px;border-radius:20px}
-.bhi{background:var(--green-l);color:var(--green)}
-.bmd{background:var(--amber-l);color:var(--amber)}
-.blo{background:var(--red-l);color:var(--red)}
+.bhi{background:var(--green-l);color:var(--green)}.bmd{background:var(--amber-l);color:var(--amber)}.blo{background:var(--red-l);color:var(--red)}
 .prog{height:5px;background:var(--border);border-radius:99px;overflow:hidden}
 .prog-f{height:5px;border-radius:99px}
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;margin-bottom:20px}
@@ -64,27 +53,21 @@ body{font-family:var(--font);background:var(--bg);color:var(--navy);min-height:1
 .stat-tbl tbody td{padding:7px 10px;border:1px solid var(--border);text-align:center;white-space:nowrap;line-height:1.4}
 .stat-tbl tbody td:first-child{font-weight:700;color:var(--navy);text-align:left}
 .stat-tbl tbody tr:hover td{background:#f8fafc}
-.stat-tbl .c-nd{color:var(--muted)}
-.stat-tbl .c-hi{color:var(--green);font-weight:700}
-.stat-tbl .c-md{color:var(--amber);font-weight:700}
-.stat-tbl .c-lo{color:var(--red);font-weight:700}
+.stat-tbl .c-nd{color:var(--muted)}.stat-tbl .c-hi{color:var(--green);font-weight:700}.stat-tbl .c-md{color:var(--amber);font-weight:700}.stat-tbl .c-lo{color:var(--red);font-weight:700}
 .stat-act{font-size:10px;color:var(--muted);display:block;margin-top:1px}
 .rank-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:24px}
 .rank-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden}
 .rank-card-hdr{padding:11px 14px 9px;border-bottom:1px solid var(--border)}
-.rank-card-title{font-size:12px;font-weight:700}
-.rank-card-sub{font-size:10px;color:var(--muted);margin-top:2px}
+.rank-card-title{font-size:12px;font-weight:700}.rank-card-sub{font-size:10px;color:var(--muted);margin-top:2px}
 .rank-row{display:flex;align-items:center;gap:8px;padding:8px 12px;border-bottom:1px solid var(--border)}
 .rank-row:last-child{border-bottom:none}
-.rank-no{width:22px;text-align:center;flex-shrink:0;font-size:11px;font-weight:700;color:var(--muted)}
-.rank-no.medal{font-size:14px}
+.rank-no{width:22px;text-align:center;flex-shrink:0;font-size:11px;font-weight:700;color:var(--muted)}.rank-no.medal{font-size:14px}
 .rank-name{font-size:12px;font-weight:700;color:var(--navy);min-width:40px}
 .rank-info{flex:1;display:flex;flex-direction:column;gap:3px}
 .rank-bar-bg{height:5px;background:var(--border);border-radius:99px;overflow:hidden}
 .rank-bar-fill{height:5px;border-radius:99px}
 .rank-nums{display:flex;justify-content:space-between}
-.rank-actual{font-size:10px;color:var(--muted)}
-.rank-rate{font-size:11px;font-weight:700;font-family:var(--mono)}
+.rank-actual{font-size:10px;color:var(--muted)}.rank-rate{font-size:11px;font-weight:700;font-family:var(--mono)}
 .tbl-card{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:20px}
 .tbl-top{padding:14px 20px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
 .tbl-top h3{font-size:13px;font-weight:700;color:var(--navy)}
@@ -98,9 +81,7 @@ tbody td:first-child{font-weight:700;color:var(--navy);text-align:left}
 tbody tr:last-child td{border-bottom:none}
 tbody tr:hover td{background:#f8fafc}
 .pill{display:inline-block;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700}
-.phi{background:var(--green-l);color:var(--green)}
-.pmd{background:var(--amber-l);color:var(--amber)}
-.plo{background:var(--red-l);color:var(--red)}
+.phi{background:var(--green-l);color:var(--green)}.pmd{background:var(--amber-l);color:var(--amber)}.plo{background:var(--red-l);color:var(--red)}
 .nd{color:var(--muted);font-style:italic}
 .bar-c{display:flex;align-items:center;gap:6px}
 .bar-bg{flex:1;height:5px;background:var(--border);border-radius:99px;min-width:40px}
@@ -115,13 +96,12 @@ tbody tr:hover td{background:#f8fafc}
 </style>
 </head>
 <body>
-
 <header class="hdr">
   <div class="hdr-l">
     <div class="logo"><svg viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 3h2v-2h2v2h2v2h-2v2h-2v-2h-2z"/></svg></div>
     <div>
       <div class="hdr-title">HWPL 회원운영 목표달성 현황</div>
-      <div class="hdr-sub" id="status">12지부 전체 실적 입력 완료 (1~4월)</div>
+      <div class="hdr-sub" id="status">12지부 전체 실적 입력 완료 (1~5월)</div>
     </div>
   </div>
   <label class="upload-btn" for="file-input">
@@ -130,21 +110,17 @@ tbody tr:hover td{background:#f8fafc}
   </label>
   <input type="file" id="file-input" accept=".xlsx,.xls,.csv">
 </header>
-
 <div class="ctrl">
   <span class="clabel">기준 월</span>
   <div class="month-chips" id="mchips"></div>
 </div>
-
 <main class="main">
-
   <div class="sec">항목별 목표 달성 현황</div>
   <div class="kpi-row" id="kpi-row"></div>
-
   <div class="sec">전체 달성률 월별 추세</div>
   <div class="card">
     <h3>전체 달성률 월별 추세</h3>
-    <div class="csub">12지부 합산 — 1~12월 전체 표시, 미입력 월은 선 끊김 · 차트 하단 표에서 항목별 달성률·수치 확인</div>
+    <div class="csub">12지부 합산 — 1~12월 전체 표시, 미입력 월은 선 끊김</div>
     <div class="tabs" id="trend-tabs">
       <button class="tb on" data-v="all">전체 항목</button>
       <button class="tb" data-v="0">국내성도</button>
@@ -153,32 +129,19 @@ tbody tr:hover td{background:#f8fafc}
       <button class="tb" data-v="3">회비납부</button>
       <button class="tb" data-v="4">정회원가입</button>
     </div>
-    <div class="ch" style="height:260px"><canvas id="trendChart" role="img" aria-label="전체 달성률 월별 추세"></canvas></div>
+    <div class="ch" style="height:260px"><canvas id="trendChart"></canvas></div>
     <div class="stat-wrap"><div id="trend-table"></div></div>
   </div>
-
   <div class="sec">지부별 달성률 월별 추세</div>
   <div class="card">
     <h3>지부별 달성률 월별 추세</h3>
-    <div class="csub">지부 선택 — 선택 지부의 5개 항목별 달성률 변화 · 차트 하단 표에서 항목별 달성률·수치 확인</div>
+    <div class="csub">지부 선택 — 선택 지부의 5개 항목별 달성률 변화</div>
     <div class="tabs" id="btrd-tabs">
-      <button class="tb on" data-v="0">1지부</button>
-      <button class="tb" data-v="1">2지부</button>
-      <button class="tb" data-v="2">3지부</button>
-      <button class="tb" data-v="3">4지부</button>
-      <button class="tb" data-v="4">5지부</button>
-      <button class="tb" data-v="5">6지부</button>
-      <button class="tb" data-v="6">7지부</button>
-      <button class="tb" data-v="7">8지부</button>
-      <button class="tb" data-v="8">9지부</button>
-      <button class="tb" data-v="9">10지부</button>
-      <button class="tb" data-v="10">11지부</button>
-      <button class="tb" data-v="11">12지부</button>
+      <button class="tb on" data-v="0">1지부</button><button class="tb" data-v="1">2지부</button><button class="tb" data-v="2">3지부</button><button class="tb" data-v="3">4지부</button><button class="tb" data-v="4">5지부</button><button class="tb" data-v="5">6지부</button><button class="tb" data-v="6">7지부</button><button class="tb" data-v="7">8지부</button><button class="tb" data-v="8">9지부</button><button class="tb" data-v="9">10지부</button><button class="tb" data-v="10">11지부</button><button class="tb" data-v="11">12지부</button>
     </div>
-    <div class="ch" style="height:260px"><canvas id="bTrendChart" role="img" aria-label="지부별 달성률 월별 추세"></canvas></div>
+    <div class="ch" style="height:260px"><canvas id="bTrendChart"></canvas></div>
     <div class="stat-wrap"><div id="btrd-table"></div></div>
   </div>
-
   <div class="sec">항목별 지부 달성률 순위</div>
   <div class="rank-sort-wrap">
     <span class="rank-sort-label">정렬 기준</span>
@@ -186,7 +149,6 @@ tbody tr:hover td{background:#f8fafc}
     <button class="sort-btn" id="sort-act">누적실적</button>
   </div>
   <div class="rank-grid" id="rank-grid"></div>
-
   <div class="sec">전체 상세 테이블</div>
   <div class="tbl-card">
     <div class="tbl-top">
@@ -195,642 +157,192 @@ tbody tr:hover td{background:#f8fafc}
     </div>
     <div class="tw"><table><thead><tr id="thead"></tr></thead><tbody id="tbody"></tbody></table></div>
   </div>
-
 </main>
-
 <script>
-var ITEMS  = ['국내성도','해외성도','외부회원가입','회비납부','정회원가입'];
-var ITEM_C = ['#2563eb','#0891b2','#7c3aed','#d97706','#16a34a'];
-var MONTHS = ['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
-var BRANCHES = ['1지부','2지부','3지부','4지부','5지부','6지부','7지부','8지부','9지부','10지부','11지부','12지부'];
-
-var ANNUAL_GOALS = {
-  '1지부':  {국내성도:44000,해외성도:6000,외부회원가입:4688,회비납부:7000,정회원가입:87},
-  '2지부':  {국내성도:51213,해외성도:8826,외부회원가입:4688,회비납부:7500,정회원가입:88},
-  '3지부':  {국내성도:15290,해외성도:700, 외부회원가입:4688,회비납부:3200,정회원가입:46},
-  '4지부':  {국내성도:19377,해외성도:1997,외부회원가입:4688,회비납부:4000,정회원가입:106},
-  '5지부':  {국내성도:14889,해외성도:2900,외부회원가입:4688,회비납부:3220,정회원가입:61},
-  '6지부':  {국내성도:18971,해외성도:2661,외부회원가입:4688,회비납부:5932,정회원가입:77},
-  '7지부':  {국내성도:11042,해외성도:3550,외부회원가입:4688,회비납부:4200,정회원가입:67},
-  '8지부':  {국내성도:11453,해외성도:1332,외부회원가입:4688,회비납부:1875,정회원가입:43},
-  '9지부':  {국내성도:14000,해외성도:450, 외부회원가입:5860,회비납부:6743,정회원가입:79},
-  '10지부': {국내성도:26500,해외성도:7330.5,외부회원가입:6000,회비납부:8218,정회원가입:100},
-  '11지부': {국내성도:11015,해외성도:250, 외부회원가입:5000,회비납부:2600,정회원가입:54},
-  '12지부': {국내성도:11775,해외성도:5701,외부회원가입:4688,회비납부:2000,정회원가입:44},
+var ITEMS=['국내성도','해외성도','외부회원가입','회비납부','정회원가입'];
+var ITEM_C=['#2563eb','#0891b2','#7c3aed','#d97706','#16a34a'];
+var MONTHS=['1월','2월','3월','4월','5월','6월','7월','8월','9월','10월','11월','12월'];
+var BRANCHES=['1지부','2지부','3지부','4지부','5지부','6지부','7지부','8지부','9지부','10지부','11지부','12지부'];
+var ANNUAL_GOALS={
+  '1지부':{국내성도:44000,해외성도:6000,외부회원가입:4688,회비납부:7000,정회원가입:87},
+  '2지부':{국내성도:51213,해외성도:8826,외부회원가입:4688,회비납부:7500,정회원가입:88},
+  '3지부':{국내성도:15290,해외성도:700,외부회원가입:4688,회비납부:3200,정회원가입:46},
+  '4지부':{국내성도:19377,해외성도:1997,외부회원가입:4688,회비납부:4000,정회원가입:106},
+  '5지부':{국내성도:14889,해외성도:2900,외부회원가입:4688,회비납부:3220,정회원가입:61},
+  '6지부':{국내성도:18971,해외성도:2661,외부회원가입:4688,회비납부:5932,정회원가입:77},
+  '7지부':{국내성도:11042,해외성도:3550,외부회원가입:4688,회비납부:4200,정회원가입:67},
+  '8지부':{국내성도:11453,해외성도:1332,외부회원가입:4688,회비납부:1875,정회원가입:43},
+  '9지부':{국내성도:14000,해외성도:450,외부회원가입:5860,회비납부:6743,정회원가입:79},
+  '10지부':{국내성도:26500,해외성도:7330.5,외부회원가입:6000,회비납부:8218,정회원가입:100},
+  '11지부':{국내성도:11015,해외성도:250,외부회원가입:5000,회비납부:2600,정회원가입:54},
+  '12지부':{국내성도:11775,해외성도:5701,외부회원가입:4688,회비납부:2000,정회원가입:44},
+};
+var ACTUALS_RAW={
+  '1지부':{국내성도:[40621,40621,40621,40624,40649,null,null,null,null,null,null,null],해외성도:[4172,4172,4172,4174,6084,null,null,null,null,null,null,null],외부회원가입:[6,32,44,65,116,null,null,null,null,null,null,null],회비납부:[658.01,1133.29,1607.83,2071.77,2523.35,null,null,null,null,null,null,null],정회원가입:[12,64,66,72,86,null,null,null,null,null,null,null]},
+  '2지부':{국내성도:[38533,38572,38533,38532,38559,null,null,null,null,null,null,null],해외성도:[1196,1161,1196,1204,3491,null,null,null,null,null,null,null],외부회원가입:[0,5,9,781,1256,null,null,null,null,null,null,null],회비납부:[612.32,1054.88,1570.29,2003.41,2491.88,null,null,null,null,null,null,null],정회원가입:[0,33,32,29,50,null,null,null,null,null,null,null]},
+  '3지부':{국내성도:[12299,12299,12299,12309,12322,null,null,null,null,null,null,null],해외성도:[437,437,437,441,735,null,null,null,null,null,null,null],외부회원가입:[10,12,54,92,353,null,null,null,null,null,null,null],회비납부:[203.65,288.12,503.88,595.04,703.73,null,null,null,null,null,null,null],정회원가입:[5,12,13,14,21,null,null,null,null,null,null,null]},
+  '4지부':{국내성도:[19377,19377,19377,19381,19385,null,null,null,null,null,null,null],해외성도:[997,997,997,998,1427,null,null,null,null,null,null,null],외부회원가입:[0,2,4,17,31,null,null,null,null,null,null,null],회비납부:[280.63,520.24,787.91,999.54,1250.50,null,null,null,null,null,null,null],정회원가입:[1,57,56,70,84,null,null,null,null,null,null,null]},
+  '5지부':{국내성도:[12533,12533,12533,12533,12538,null,null,null,null,null,null,null],해외성도:[714,714,714,718,1390,null,null,null,null,null,null,null],외부회원가입:[11,40,360,608,736,null,null,null,null,null,null,null],회비납부:[200.30,378.51,541.68,713.32,866.61,null,null,null,null,null,null,null],정회원가입:[3,26,29,32,46,null,null,null,null,null,null,null]},
+  '6지부':{국내성도:[18471,18471,18471,18469,18503,null,null,null,null,null,null,null],해외성도:[1331,1331,1331,1339,1485,null,null,null,null,null,null,null],외부회원가입:[0,4,12,13,479,null,null,null,null,null,null,null],회비납부:[529.78,781.47,1243.01,1526.95,1853.76,null,null,null,null,null,null,null],정회원가입:[2,38,39,40,54,null,null,null,null,null,null,null]},
+  '7지부':{국내성도:[10449,10449,10449,10449,10870,null,null,null,null,null,null,null],해외성도:[1098,1098,1098,1099,1363,null,null,null,null,null,null,null],외부회원가입:[0,48,110,329,444,null,null,null,null,null,null,null],회비납부:[175.28,268.85,371.00,805.60,1512.77,null,null,null,null,null,null,null],정회원가입:[8,19,20,24,54,null,null,null,null,null,null,null]},
+  '8지부':{국내성도:[9695,9695,9695,9696,9696,null,null,null,null,null,null,null],해외성도:[1162,1162,1162,1162,1169,null,null,null,null,null,null,null],외부회원가입:[2,0,0,304,705,null,null,null,null,null,null,null],회비납부:[78.30,135.08,200.97,326.45,489.09,null,null,null,null,null,null,null],정회원가입:[0,5,7,7,13,null,null,null,null,null,null,null]},
+  '9지부':{국내성도:[13176,13177,13176,13175,13174,null,null,null,null,null,null,null],해외성도:[421,421,421,421,432,null,null,null,null,null,null,null],외부회원가입:[0,0,4,346,409,null,null,null,null,null,null,null],회비납부:[252.53,433.10,918.64,1086.76,1429.27,null,null,null,null,null,null,null],정회원가입:[6,42,79,83,113,null,null,null,null,null,null,null]},
+  '10지부':{국내성도:[25444,25444,25444,25443,25449,null,null,null,null,null,null,null],해외성도:[407,407,407,408,482,null,null,null,null,null,null,null],외부회원가입:[0,0,0,71,184,null,null,null,null,null,null,null],회비납부:[679.74,1170.38,1647.71,2283.31,2896.89,null,null,null,null,null,null,null],정회원가입:[6,70,79,78,94,null,null,null,null,null,null,null]},
+  '11지부':{국내성도:[8673,8673,8673,8673,8675,null,null,null,null,null,null,null],해외성도:[188,188,188,204,269,null,null,null,null,null,null,null],외부회원가입:[1,5,13,87,672,null,null,null,null,null,null,null],회비납부:[215.11,368.35,545.96,676.17,932.36,null,null,null,null,null,null,null],정회원가입:[2,21,24,25,55,null,null,null,null,null,null,null]},
+  '12지부':{국내성도:[11725,11727,11725,11725,11727,null,null,null,null,null,null,null],해외성도:[2573,2571,2573,2579,2622,null,null,null,null,null,null,null],외부회원가입:[1,0,0,117,124,null,null,null,null,null,null,null],회비납부:[178.66,326.75,748.01,1020.07,1277.58,null,null,null,null,null,null,null],정회원가입:[2,11,16,38,39,null,null,null,null,null,null,null]},
 };
 
-var ACTUALS_RAW = {
-  '1지부': {
-    국내성도:     [40621,40621,40621,40624,null,null,null,null,null,null,null,null],
-    해외성도:     [4172,4172,4172,4174,null,null,null,null,null,null,null,null],
-    외부회원가입: [6,32,44,65,null,null,null,null,null,null,null,null],
-    회비납부:     [658.01,1133.29,1607.83,2071.77,null,null,null,null,null,null,null,null],
-    정회원가입:   [12,64,66,72,null,null,null,null,null,null,null,null],
-  },
-  '2지부': {
-    국내성도:     [38533,38572,38533,38532,null,null,null,null,null,null,null,null],
-    해외성도:     [1196,1161,1196,1204,null,null,null,null,null,null,null,null],
-    외부회원가입: [0,5,9,781,null,null,null,null,null,null,null,null],
-    회비납부:     [612.32,1054.88,1570.29,2003.41,null,null,null,null,null,null,null,null],
-    정회원가입:   [0,33,32,29,null,null,null,null,null,null,null,null],
-  },
-  '3지부': {
-    국내성도:     [12299,12299,12299,12309,null,null,null,null,null,null,null,null],
-    해외성도:     [437,437,437,441,null,null,null,null,null,null,null,null],
-    외부회원가입: [10,12,54,92,null,null,null,null,null,null,null,null],
-    회비납부:     [203.65,288.12,503.88,595.04,null,null,null,null,null,null,null,null],
-    정회원가입:   [5,12,13,14,null,null,null,null,null,null,null,null],
-  },
-  '4지부': {
-    국내성도:     [19377,19377,19377,19381,null,null,null,null,null,null,null,null],
-    해외성도:     [997,997,997,998,null,null,null,null,null,null,null,null],
-    외부회원가입: [0,2,4,17,null,null,null,null,null,null,null,null],
-    회비납부:     [280.63,520.24,787.91,999.54,null,null,null,null,null,null,null,null],
-    정회원가입:   [1,57,56,70,null,null,null,null,null,null,null,null],
-  },
-  '5지부': {
-    국내성도:     [12533,12533,12533,12533,null,null,null,null,null,null,null,null],
-    해외성도:     [714,714,714,718,null,null,null,null,null,null,null,null],
-    외부회원가입: [11,40,360,608,null,null,null,null,null,null,null,null],
-    회비납부:     [200.30,378.51,541.68,713.32,null,null,null,null,null,null,null,null],
-    정회원가입:   [3,26,29,32,null,null,null,null,null,null,null,null],
-  },
-  '6지부': {
-    국내성도:     [18471,18471,18471,18469,null,null,null,null,null,null,null,null],
-    해외성도:     [1331,1331,1331,1339,null,null,null,null,null,null,null,null],
-    외부회원가입: [0,4,12,13,null,null,null,null,null,null,null,null],
-    회비납부:     [529.78,781.47,1243.01,1526.95,null,null,null,null,null,null,null,null],
-    정회원가입:   [2,38,39,40,null,null,null,null,null,null,null,null],
-  },
-  '7지부': {
-    국내성도:     [10449,10449,10449,10449,null,null,null,null,null,null,null,null],
-    해외성도:     [1098,1098,1098,1099,null,null,null,null,null,null,null,null],
-    외부회원가입: [0,48,110,329,null,null,null,null,null,null,null,null],
-    회비납부:     [175.28,268.85,371.00,805.60,null,null,null,null,null,null,null,null],
-    정회원가입:   [8,19,20,24,null,null,null,null,null,null,null,null],
-  },
-  '8지부': {
-    국내성도:     [9695,9695,9695,9696,null,null,null,null,null,null,null,null],
-    해외성도:     [1162,1162,1162,1162,null,null,null,null,null,null,null,null],
-    외부회원가입: [2,0,0,304,null,null,null,null,null,null,null,null],
-    회비납부:     [78.30,135.08,200.97,326.45,null,null,null,null,null,null,null,null],
-    정회원가입:   [0,5,7,7,null,null,null,null,null,null,null,null],
-  },
-  '9지부': {
-    국내성도:     [13176,13177,13176,13175,null,null,null,null,null,null,null,null],
-    해외성도:     [421,421,421,421,null,null,null,null,null,null,null,null],
-    외부회원가입: [0,0,4,346,null,null,null,null,null,null,null,null],
-    회비납부:     [252.53,433.10,918.64,1086.76,null,null,null,null,null,null,null,null],
-    정회원가입:   [6,42,79,83,null,null,null,null,null,null,null,null],
-  },
-  '10지부': {
-    국내성도:     [25444,25444,25444,25443,null,null,null,null,null,null,null,null],
-    해외성도:     [407,407,407,408,null,null,null,null,null,null,null,null],
-    외부회원가입: [0,0,0,71,null,null,null,null,null,null,null,null],
-    회비납부:     [679.74,1170.38,1647.71,2283.31,null,null,null,null,null,null,null,null],
-    정회원가입:   [6,70,79,78,null,null,null,null,null,null,null,null],
-  },
-  '11지부': {
-    국내성도:     [8673,8673,8673,8673,null,null,null,null,null,null,null,null],
-    해외성도:     [188,188,188,204,null,null,null,null,null,null,null,null],
-    외부회원가입: [1,5,13,87,null,null,null,null,null,null,null,null],
-    회비납부:     [215.11,368.35,545.96,676.17,null,null,null,null,null,null,null,null],
-    정회원가입:   [2,21,24,25,null,null,null,null,null,null,null,null],
-  },
-  '12지부': {
-    국내성도:     [11725,11727,11725,11725,null,null,null,null,null,null,null,null],
-    해외성도:     [2573,2571,2573,2579,null,null,null,null,null,null,null,null],
-    외부회원가입: [1,0,0,117,null,null,null,null,null,null,null,null],
-    회비납부:     [178.66,326.75,748.01,1020.07,null,null,null,null,null,null,null,null],
-    정회원가입:   [2,11,16,38,null,null,null,null,null,null,null,null],
-  },
-};
+function buildData(goals,actuals){return BRANCHES.flatMap(function(b){return ITEMS.map(function(item){return{branch:b,item:item,annualGoal:goals[b]?(goals[b][item]||0):0,actuals:(actuals[b]&&actuals[b][item])?actuals[b][item]:new Array(12).fill(null)};});});}
+var DATA=buildData(ANNUAL_GOALS,ACTUALS_RAW);
+var charts={},curMonth=4,trendMode='all',bTrendBranchIdx=0,rankSortMode='rate';
+function getActual(row,mi){for(var i=mi;i>=0;i--)if(row.actuals[i]!=null)return row.actuals[i];return null;}
+function rateOf(act,goal){return(act!=null&&goal>0)?Math.round(act/goal*100):null;}
+function barColor(r){return r==null?'#cbd5e1':r>=100?'#16a34a':r>=80?'#d97706':'#dc2626';}
+function bc(r){return r==null?'':r>=100?'bhi':r>=80?'bmd':'blo';}
+function pc(r){return r==null?'':r>=100?'phi':r>=80?'pmd':'plo';}
+function kill(id){if(charts[id]){charts[id].destroy();delete charts[id];}}
 
-function buildData(goals, actuals) {
-  return BRANCHES.flatMap(function(b) {
-    return ITEMS.map(function(item) {
-      return {
-        branch: b, item: item,
-        annualGoal: goals[b] ? (goals[b][item] || 0) : 0,
-        actuals: (actuals[b] && actuals[b][item]) ? actuals[b][item] : new Array(12).fill(null),
-      };
-    });
-  });
-}
-
-var DATA = buildData(ANNUAL_GOALS, ACTUALS_RAW);
-var charts = {};
-var curMonth = 3; // 4월 (0-indexed)
-var trendMode = 'all';
-var bTrendBranchIdx = 0;
-var rankSortMode = 'rate';
-
-function getActual(row, mi) {
-  for (var i = mi; i >= 0; i--) if (row.actuals[i] != null) return row.actuals[i];
-  return null;
-}
-function rateOf(act, goal) {
-  return (act != null && goal > 0) ? Math.round(act / goal * 100) : null;
-}
-function barColor(r) {
-  return r == null ? '#cbd5e1' : r >= 100 ? '#16a34a' : r >= 80 ? '#d97706' : '#dc2626';
-}
-function bc(r) { return r == null ? '' : r >= 100 ? 'bhi' : r >= 80 ? 'bmd' : 'blo'; }
-function pc(r) { return r == null ? '' : r >= 100 ? 'phi' : r >= 80 ? 'pmd' : 'plo'; }
-function kill(id) { if (charts[id]) { charts[id].destroy(); delete charts[id]; } }
-
-function makeStatTable(rows, inputMi) {
-  var thCells = '<th>항목 / 지부</th>';
-  for (var mi = 0; mi < inputMi.length; mi++) {
-    thCells += '<th>' + MONTHS[inputMi[mi]] + '</th>';
-  }
-  var thead = '<thead><tr>' + thCells + '</tr>' + '<' + '/thead>';
-  var tbodyRows = '';
-  for (var ri = 0; ri < rows.length; ri++) {
-    var row = rows[ri];
-    var dot = '<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:' + row.color + ';margin-right:5px;vertical-align:middle">' + '<' + '/span>';
-    var tds = '<td>' + dot + row.label + '<' + '/td>';
-    for (var mi2 = 0; mi2 < inputMi.length; mi2++) {
-      var midx = inputMi[mi2];
-      var r   = row.rates[midx];
-      var act = row.acts[midx];
-      var cls = r == null ? 'c-nd' : r >= 100 ? 'c-hi' : r >= 80 ? 'c-md' : 'c-lo';
-      var rStr = r != null ? r + '%' : '—';
-      var aStr = (act != null && act > 0) ? '<span class="stat-act">' + act.toLocaleString() + '<' + '/span>' : '';
-      tds += '<td class="' + cls + '">' + rStr + aStr + '<' + '/td>';
+function makeStatTable(rows,inputMi){
+  var thCells='<th>항목</th>';
+  for(var mi=0;mi<inputMi.length;mi++)thCells+='<th>'+MONTHS[inputMi[mi]]+'</th>';
+  var tbodyRows='';
+  for(var ri=0;ri<rows.length;ri++){
+    var row=rows[ri];
+    var dot='<span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:'+row.color+';margin-right:5px;vertical-align:middle"></span>';
+    var tds='<td>'+dot+row.label+'</td>';
+    for(var mi2=0;mi2<inputMi.length;mi2++){
+      var midx=inputMi[mi2],r=row.rates[midx],act=row.acts[midx];
+      var cls=r==null?'c-nd':r>=100?'c-hi':r>=80?'c-md':'c-lo';
+      var aStr=(act!=null&&act>0)?'<span class="stat-act">'+act.toLocaleString()+'</span>':'';
+      tds+='<td class="'+cls+'">'+(r!=null?r+'%':'—')+aStr+'</td>';
     }
-    tbodyRows += '<tr>' + tds + '<' + '/tr>';
+    tbodyRows+='<tr>'+tds+'</tr>';
   }
-  var tbody = '<tbody>' + tbodyRows + '<' + '/tbody>';
-  return '<table class="stat-tbl">' + thead + tbody + '<' + '/table>';
+  return '<table class="stat-tbl"><thead><tr>'+thCells+'</tr></thead><tbody>'+tbodyRows+'</tbody></table>';
 }
 
-function buildMonthChips() {
-  var html = '';
-  for (var i = 0; i < MONTHS.length; i++) {
-    html += '<button class="mc' + (i === curMonth ? ' on' : '') + '" data-i="' + i + '">' + MONTHS[i] + '</button>';
-  }
-  document.getElementById('mchips').innerHTML = html;
-  document.querySelectorAll('.mc').forEach(function(b) {
-    b.addEventListener('click', function() {
-      curMonth = parseInt(b.dataset.i);
-      document.querySelectorAll('.mc').forEach(function(x) { x.classList.remove('on'); });
-      b.classList.add('on');
-      renderAll();
-    });
-  });
+function buildMonthChips(){
+  var html='';
+  for(var i=0;i<MONTHS.length;i++)html+='<button class="mc'+(i===curMonth?' on':'')+'" data-i="'+i+'">'+MONTHS[i]+'</button>';
+  document.getElementById('mchips').innerHTML=html;
+  document.querySelectorAll('.mc').forEach(function(b){b.addEventListener('click',function(){curMonth=parseInt(b.dataset.i);document.querySelectorAll('.mc').forEach(function(x){x.classList.remove('on');});b.classList.add('on');renderAll();});});
 }
 
-function renderKPI() {
-  var html = '';
-  for (var ii = 0; ii < ITEMS.length; ii++) {
-    var item = ITEMS[ii];
-    var rows = DATA.filter(function(d) { return d.item === item; });
-    var actRows = rows.filter(function(d) { return getActual(d, curMonth) != null; });
-    var actual = actRows.reduce(function(s, d) { return s + getActual(d, curMonth); }, 0);
-    var goal   = actRows.reduce(function(s, d) { return s + d.annualGoal; }, 0);
-    var r = rateOf(actRows.length ? actual : null, goal);
-    var badgeHtml = r != null
-      ? '<span class="badge ' + bc(r) + '">' + r + '%</span>'
-      : '<span class="badge" style="background:var(--bg);color:var(--muted)">—</span>';
-    var subTxt = actRows.length ? '연간목표 ' + goal.toLocaleString() : '실적 미입력';
-    var unitLabel = item === '회비납부' ? ' <span style="font-size:9px;font-weight:500;color:var(--muted)">(만원)</span>' : '';
-    html += '<div class="kpi">'
-      + '<div class="kpi-top" style="background:' + ITEM_C[ii] + '"></div>'
-      + '<div class="kpi-name">' + item + unitLabel + '</div>'
-      + '<div class="kpi-num">' + (actRows.length ? actual.toLocaleString() : '—') + '</div>'
-      + '<div class="kpi-foot"><span class="kpi-sub">' + subTxt + '</span>' + badgeHtml + '</div>'
-      + '<div class="prog"><div class="prog-f" style="width:' + (r != null ? Math.min(r,100) : 0) + '%;background:' + ITEM_C[ii] + '"></div></div>'
-      + '</div>';
+function renderKPI(){
+  var html='';
+  for(var ii=0;ii<ITEMS.length;ii++){
+    var item=ITEMS[ii];
+    var rows=DATA.filter(function(d){return d.item===item;});
+    var actRows=rows.filter(function(d){return getActual(d,curMonth)!=null;});
+    var actual=actRows.reduce(function(s,d){return s+getActual(d,curMonth);},0);
+    var goal=actRows.reduce(function(s,d){return s+d.annualGoal;},0);
+    var r=rateOf(actRows.length?actual:null,goal);
+    var unitLabel=item==='회비납부'?' <span style="font-size:9px;font-weight:500;color:var(--muted)">(만원)</span>':'';
+    html+='<div class="kpi"><div class="kpi-top" style="background:'+ITEM_C[ii]+'"></div><div class="kpi-name">'+item+unitLabel+'</div><div class="kpi-num">'+(actRows.length?actual.toLocaleString():'—')+'</div><div class="kpi-foot"><span class="kpi-sub">'+(actRows.length?'연간목표 '+goal.toLocaleString():'실적 미입력')+'</span>'+(r!=null?'<span class="badge '+bc(r)+'">'+r+'%</span>':'<span class="badge" style="background:var(--bg);color:var(--muted)">—</span>')+'</div><div class="prog"><div class="prog-f" style="width:'+(r!=null?Math.min(r,100):0)+'%;background:'+ITEM_C[ii]+'"></div></div></div>';
   }
-  document.getElementById('kpi-row').innerHTML = html;
+  document.getElementById('kpi-row').innerHTML=html;
 }
 
-function renderTrend() {
-  var datasets = [];
-  var inputMi = [];
-  for (var mi = 0; mi < 12; mi++) {
-    if (DATA.some(function(d) { return d.actuals[mi] != null; })) inputMi.push(mi);
-  }
-
-  if (trendMode === 'all') {
-    for (var ii = 0; ii < ITEMS.length; ii++) {
-      (function(ii2) {
-        var item = ITEMS[ii2];
-        var rateData = [], actData = [];
-        for (var mi = 0; mi < 12; mi++) {
-          var rows = DATA.filter(function(d) { return d.item === item; });
-          var hasAny = rows.some(function(d) { return d.actuals[mi] != null; });
-          if (!hasAny) { rateData.push(null); actData.push(0); continue; }
-          var act  = rows.reduce(function(s,d){ var v=getActual(d,mi); return s+(v||0); }, 0);
-          var goal = rows.reduce(function(s,d){ return s+d.annualGoal; }, 0);
-          rateData.push(rateOf(act, goal));
-          actData.push(act);
-        }
-        datasets.push({ label: item, data: rateData, actData: actData,
-          borderColor: ITEM_C[ii2], backgroundColor: ITEM_C[ii2]+'15',
-          borderWidth: 2.5, pointRadius: 5, pointHoverRadius: 7,
-          pointBackgroundColor: ITEM_C[ii2], tension: 0.3, fill: false, spanGaps: false });
-      })(ii);
-    }
+function renderTrend(){
+  var datasets=[],inputMi=[];
+  for(var mi=0;mi<12;mi++)if(DATA.some(function(d){return d.actuals[mi]!=null;}))inputMi.push(mi);
+  if(trendMode==='all'){
+    for(var ii=0;ii<ITEMS.length;ii++){(function(ii2){var item=ITEMS[ii2],rateData=[],actData=[];for(var mi=0;mi<12;mi++){var rows=DATA.filter(function(d){return d.item===item;});var hasAny=rows.some(function(d){return d.actuals[mi]!=null;});if(!hasAny){rateData.push(null);actData.push(0);continue;}var act=rows.reduce(function(s,d){var v=getActual(d,mi);return s+(v||0);},0),goal=rows.reduce(function(s,d){return s+d.annualGoal;},0);rateData.push(rateOf(act,goal));actData.push(act);}datasets.push({label:item,data:rateData,actData:actData,borderColor:ITEM_C[ii2],backgroundColor:ITEM_C[ii2]+'15',borderWidth:2.5,pointRadius:5,pointHoverRadius:7,pointBackgroundColor:ITEM_C[ii2],tension:0.3,fill:false,spanGaps:false});})(ii);}
   } else {
-    var selIdx = parseInt(trendMode);
-    var selItem = ITEMS[selIdx];
-    var rateData2 = [], actData2 = [];
-    for (var mi2 = 0; mi2 < 12; mi2++) {
-      var rows2 = DATA.filter(function(d) { return d.item === selItem; });
-      var hasAny2 = rows2.some(function(d) { return d.actuals[mi2] != null; });
-      if (!hasAny2) { rateData2.push(null); actData2.push(0); continue; }
-      var act2  = rows2.reduce(function(s,d){ var v=getActual(d,mi2); return s+(v||0); }, 0);
-      var goal2 = rows2.reduce(function(s,d){ return s+d.annualGoal; }, 0);
-      rateData2.push(rateOf(act2, goal2));
-      actData2.push(act2);
-    }
-    datasets.push({ label: '연간목표(100%)', data: MONTHS.map(function(){return 100;}),
-      borderColor: '#cbd5e1', borderDash: [5,3], borderWidth: 1.5,
-      pointRadius: 0, fill: false, tension: 0, spanGaps: true });
-    datasets.push({ label: selItem, data: rateData2, actData: actData2,
-      borderColor: ITEM_C[selIdx], backgroundColor: ITEM_C[selIdx]+'15',
-      borderWidth: 2.5, pointRadius: 5, pointHoverRadius: 7,
-      pointBackgroundColor: ITEM_C[selIdx], tension: 0.3, fill: true, spanGaps: false });
+    var selIdx=parseInt(trendMode),selItem=ITEMS[selIdx],rateData2=[],actData2=[];
+    for(var mi2=0;mi2<12;mi2++){var rows2=DATA.filter(function(d){return d.item===selItem;});var hasAny2=rows2.some(function(d){return d.actuals[mi2]!=null;});if(!hasAny2){rateData2.push(null);actData2.push(0);continue;}var act2=rows2.reduce(function(s,d){var v=getActual(d,mi2);return s+(v||0);},0),goal2=rows2.reduce(function(s,d){return s+d.annualGoal;},0);rateData2.push(rateOf(act2,goal2));actData2.push(act2);}
+    datasets.push({label:'연간목표(100%)',data:MONTHS.map(function(){return 100;}),borderColor:'#cbd5e1',borderDash:[5,3],borderWidth:1.5,pointRadius:0,fill:false,tension:0,spanGaps:true});
+    datasets.push({label:selItem,data:rateData2,actData:actData2,borderColor:ITEM_C[selIdx],backgroundColor:ITEM_C[selIdx]+'15',borderWidth:2.5,pointRadius:5,pointHoverRadius:7,pointBackgroundColor:ITEM_C[selIdx],tension:0.3,fill:true,spanGaps:false});
   }
-
   kill('trendChart');
-  charts.trendChart = new Chart(document.getElementById('trendChart'), {
-    type: 'line', data: { labels: MONTHS, datasets: datasets },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { size: 11, family:"'Noto Sans KR'" }, boxWidth: 10, padding: 10 } },
-        tooltip: { enabled: false }
-      },
-      scales: {
-        x: { grid: { color: '#f1f5f9' }, ticks: { color: '#94a3b8', font: { size: 11 } } },
-        y: { min: 0, grid: { color: '#f1f5f9' }, ticks: { color: '#94a3b8', font: { size: 11 }, callback: function(v){ return v + '%'; } } }
-      }
-    }
-  });
-
-  var tableRows = datasets.filter(function(ds){ return ds.label !== '연간목표(100%)'; }).map(function(ds) {
-    return { label: ds.label, color: ds.borderColor, rates: ds.data, acts: ds.actData || new Array(12).fill(null) };
-  });
-  document.getElementById('trend-table').innerHTML = makeStatTable(tableRows, inputMi);
+  charts.trendChart=new Chart(document.getElementById('trendChart'),{type:'line',data:{labels:MONTHS,datasets:datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11,family:"'Noto Sans KR'"},boxWidth:10,padding:10}},tooltip:{enabled:false}},scales:{x:{grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11}}},y:{min:0,grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11},callback:function(v){return v+'%';}}}}}});
+  document.getElementById('trend-table').innerHTML=makeStatTable(datasets.filter(function(ds){return ds.label!=='연간목표(100%)';}).map(function(ds){return{label:ds.label,color:ds.borderColor,rates:ds.data,acts:ds.actData||new Array(12).fill(null)};}),inputMi);
 }
 
-function renderBranchTrend() {
-  var branch = BRANCHES[bTrendBranchIdx];
-  var inputMi = [];
-  for (var mi = 0; mi < 12; mi++) {
-    if (DATA.some(function(d){ return d.branch === branch && d.actuals[mi] != null; })) inputMi.push(mi);
-  }
-  var datasets = [];
-  for (var ii = 0; ii < ITEMS.length; ii++) {
-    (function(ii2) {
-      var item = ITEMS[ii2];
-      var row  = DATA.find(function(d){ return d.branch === branch && d.item === item; });
-      var rateData = [], actData = [];
-      for (var mi2 = 0; mi2 < 12; mi2++) {
-        var act = (row && row.actuals[mi2] != null) ? row.actuals[mi2] : null;
-        rateData.push(rateOf(act, row ? row.annualGoal : 0));
-        actData.push(act);
-      }
-      datasets.push({
-        label: item, data: rateData, actData: actData,
-        borderColor: ITEM_C[ii2], backgroundColor: ITEM_C[ii2] + '15',
-        borderWidth: 2.5, pointRadius: 5, pointHoverRadius: 7,
-        pointBackgroundColor: ITEM_C[ii2], tension: 0.3, fill: false, spanGaps: false
-      });
-    })(ii);
-  }
-
+function renderBranchTrend(){
+  var branch=BRANCHES[bTrendBranchIdx],inputMi=[],datasets=[];
+  for(var mi=0;mi<12;mi++)if(DATA.some(function(d){return d.branch===branch&&d.actuals[mi]!=null;}))inputMi.push(mi);
+  for(var ii=0;ii<ITEMS.length;ii++){(function(ii2){var item=ITEMS[ii2],row=DATA.find(function(d){return d.branch===branch&&d.item===item;}),rateData=[],actData=[];for(var mi2=0;mi2<12;mi2++){var act=(row&&row.actuals[mi2]!=null)?row.actuals[mi2]:null;rateData.push(rateOf(act,row?row.annualGoal:0));actData.push(act);}datasets.push({label:item,data:rateData,actData:actData,borderColor:ITEM_C[ii2],backgroundColor:ITEM_C[ii2]+'15',borderWidth:2.5,pointRadius:5,pointHoverRadius:7,pointBackgroundColor:ITEM_C[ii2],tension:0.3,fill:false,spanGaps:false});})(ii);}
   kill('bTrendChart');
-  charts.bTrendChart = new Chart(document.getElementById('bTrendChart'), {
-    type: 'line', data: { labels: MONTHS, datasets: datasets },
-    options: {
-      responsive: true, maintainAspectRatio: false,
-      plugins: {
-        legend: { position: 'bottom', labels: { font: { size: 11, family:"'Noto Sans KR'" }, boxWidth: 10, padding: 8 } },
-        tooltip: { enabled: false }
-      },
-      scales: {
-        x: { grid: { color: '#f1f5f9' }, ticks: { color: '#94a3b8', font: { size: 11 } } },
-        y: { min: 0, grid: { color: '#f1f5f9' }, ticks: { color: '#94a3b8', font: { size: 11 }, callback: function(v){ return v + '%'; } } }
-      }
-    }
-  });
+  charts.bTrendChart=new Chart(document.getElementById('bTrendChart'),{type:'line',data:{labels:MONTHS,datasets:datasets},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{font:{size:11,family:"'Noto Sans KR'"},boxWidth:10,padding:8}},tooltip:{enabled:false}},scales:{x:{grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11}}},y:{min:0,grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11},callback:function(v){return v+'%';}}}}}});
+  document.getElementById('btrd-table').innerHTML=makeStatTable(datasets.map(function(ds){return{label:ds.label,color:ds.borderColor,rates:ds.data,acts:ds.actData||new Array(12).fill(null)};}),inputMi);
+}
 
-  var tableRows = [];
-  for (var ii5 = 0; ii5 < ITEMS.length; ii5++) {
-    var ds1 = datasets[ii5];
-    tableRows.push({ label: ds1.label, color: ds1.borderColor, rates: ds1.data, acts: ds1.actData || new Array(12).fill(null) });
+function renderRankTables(){
+  var html='',subLabel=rankSortMode==='rate'?'달성률 순위':'누적실적 순위';
+  for(var ii=0;ii<ITEMS.length;ii++){
+    var item=ITEMS[ii],color=ITEM_C[ii];
+    var ranked=BRANCHES.map(function(b){var row=DATA.find(function(d){return d.branch===b&&d.item===item;});var act=row?getActual(row,curMonth):null;var r=rateOf(act,row?row.annualGoal:0);return{b:b,act:act,r:r,goal:row?row.annualGoal:0};}).sort(function(a,b){if(rankSortMode==='act'){if(a.act==null&&b.act==null)return 0;if(a.act==null)return 1;if(b.act==null)return -1;return b.act-a.act;}else{if(a.r==null&&b.r==null)return 0;if(a.r==null)return 1;if(b.r==null)return -1;return b.r-a.r;}});
+    var maxVal=rankSortMode==='rate'?Math.max(100,ranked[0]&&ranked[0].r!=null?ranked[0].r:0):(ranked[0]&&ranked[0].act!=null?ranked[0].act:1);
+    var rowsHtml='';
+    for(var ri=0;ri<ranked.length;ri++){var it=ranked[ri],rc=barColor(it.r),hasAct=it.act!=null,bgHl=(ri<3&&hasAct)?'background:'+color+'0d':'',medals=['🥇','🥈','🥉'],rankEl=(ri<3&&hasAct)?'<span class="rank-no medal">'+medals[ri]+'</span>':'<span class="rank-no">'+(ri+1)+'</span>',barVal=rankSortMode==='rate'?(hasAct&&it.r!=null?Math.round(it.r/maxVal*100):0):(hasAct?Math.round(it.act/maxVal*100):0);rowsHtml+='<div class="rank-row" style="'+bgHl+'">'+rankEl+'<span class="rank-name">'+it.b+'</span><div class="rank-info"><div class="rank-bar-bg"><div class="rank-bar-fill" style="width:'+barVal+'%;background:'+rc+'"></div></div><div class="rank-nums"><span class="rank-actual">'+(hasAct?it.act.toLocaleString()+' / '+it.goal.toLocaleString():'미입력')+'</span><span class="rank-rate" style="color:'+rc+'">'+(it.r!=null?it.r+'%':'—')+'</span></div></div></div>';}
+    html+='<div class="rank-card"><div class="rank-card-hdr" style="background:'+color+'0d"><div class="rank-card-title" style="color:'+color+'">'+item+(item==='회비납부'?' <span style="font-size:9px;font-weight:400;color:var(--muted)">(만원)</span>':'')+'</div><div class="rank-card-sub">누적실적 / 연간목표 · '+subLabel+'</div></div>'+rowsHtml+'</div>';
   }
-  document.getElementById('btrd-table').innerHTML = makeStatTable(tableRows, inputMi);
+  document.getElementById('rank-grid').innerHTML=html;
 }
 
-function renderRankTables() {
-  var html = '';
-  var subLabel = rankSortMode === 'rate' ? '달성률 순위' : '누적실적 순위';
-  for (var ii = 0; ii < ITEMS.length; ii++) {
-    var item = ITEMS[ii];
-    var color = ITEM_C[ii];
-    var ranked = BRANCHES.map(function(b) {
-      var row = DATA.find(function(d){ return d.branch === b && d.item === item; });
-      var act  = row ? getActual(row, curMonth) : null;
-      var r    = rateOf(act, row ? row.annualGoal : 0);
-      return { b: b, act: act, r: r, goal: row ? row.annualGoal : 0 };
-    }).sort(function(a, b) {
-      if (rankSortMode === 'act') {
-        if (a.act == null && b.act == null) return 0;
-        if (a.act == null) return 1;
-        if (b.act == null) return -1;
-        return b.act - a.act;
-      } else {
-        if (a.r == null && b.r == null) return 0;
-        if (a.r == null) return 1;
-        if (b.r == null) return -1;
-        return b.r - a.r;
-      }
-    });
-
-    var maxVal = rankSortMode === 'rate'
-      ? Math.max(100, ranked[0] && ranked[0].r != null ? ranked[0].r : 0)
-      : (ranked[0] && ranked[0].act != null ? ranked[0].act : 1);
-
-    var rowsHtml = '';
-    for (var ri = 0; ri < ranked.length; ri++) {
-      var item2 = ranked[ri];
-      var rc = barColor(item2.r);
-      var hasAct = item2.act != null;
-      var bgHl = (ri < 3 && hasAct) ? 'background:' + color + '0d' : '';
-      var medals = ['🥇','🥈','🥉'];
-      var rankEl = (ri < 3 && hasAct)
-        ? '<span class="rank-no medal">' + medals[ri] + '</span>'
-        : '<span class="rank-no">' + (ri+1) + '</span>';
-      var barVal = rankSortMode === 'rate'
-        ? (hasAct && item2.r != null ? Math.round(item2.r / maxVal * 100) : 0)
-        : (hasAct ? Math.round(item2.act / maxVal * 100) : 0);
-      rowsHtml += '<div class="rank-row" style="' + bgHl + '">'
-        + rankEl
-        + '<span class="rank-name">' + item2.b + '</span>'
-        + '<div class="rank-info">'
-        + '<div class="rank-bar-bg"><div class="rank-bar-fill" style="width:' + barVal + '%;background:' + rc + '"></div></div>'
-        + '<div class="rank-nums">'
-        + '<span class="rank-actual">' + (hasAct ? item2.act.toLocaleString() + ' / ' + item2.goal.toLocaleString() : '미입력') + '</span>'
-        + '<span class="rank-rate" style="color:' + rc + '">' + (item2.r != null ? item2.r + '%' : '—') + '</span>'
-        + '</div></div></div>';
-    }
-
-    var unitNote = item === '회비납부' ? ' <span style="font-size:9px;font-weight:400;color:var(--muted)">(만원)</span>' : '';
-    html += '<div class="rank-card">'
-      + '<div class="rank-card-hdr" style="background:' + color + '0d">'
-      + '<div class="rank-card-title" style="color:' + color + '">' + item + unitNote + '</div>'
-      + '<div class="rank-card-sub">누적실적 / 연간목표 · ' + subLabel + '</div>'
-      + '</div>' + rowsHtml + '</div>';
+function renderTable(){
+  document.getElementById('tbl-title').textContent='12지부 × 5개 항목 ('+MONTHS[curMonth]+'까지)';
+  var thHtml='<th>지부</th>';
+  for(var ii=0;ii<ITEMS.length;ii++){var u=ITEMS[ii]==='회비납부'?' (만원)':'';thHtml+='<th>'+ITEMS[ii]+u+' 실적</th><th>'+ITEMS[ii]+u+' 연간목표</th><th>'+ITEMS[ii]+' 달성률</th>';}
+  thHtml+='<th>합산실적</th><th>전체달성률</th>';
+  document.getElementById('thead').innerHTML=thHtml;
+  var tbHtml='';
+  for(var bi=0;bi<BRANCHES.length;bi++){
+    var b=BRANCHES[bi],tAct=0,tGoal=0,hasAny=false,cells='';
+    for(var ii2=0;ii2<ITEMS.length;ii2++){var item=ITEMS[ii2],row=DATA.find(function(d){return d.branch===b&&d.item===item;}),act=row?getActual(row,curMonth):null,goal=row?row.annualGoal:0,r=rateOf(act,goal),rc=barColor(r);if(act!=null){tAct+=act;tGoal+=goal;hasAny=true;}cells+='<td>'+(act!=null?act.toLocaleString():'<span class="nd">—</span>')+'</td><td style="color:var(--slate)">'+goal.toLocaleString()+'</td>'+(r!=null?'<td><div class="bar-c"><div class="bar-bg"><div class="bar-f" style="width:'+Math.min(r,100)+'%;background:'+rc+'"></div></div><span style="font-size:11px;font-weight:700;color:'+rc+';min-width:34px">'+r+'%</span></div></td>':'<td><span class="nd">—</span></td>');}
+    var tr=rateOf(hasAny?tAct:null,tGoal);
+    tbHtml+='<tr style="'+(hasAny?'':'opacity:.45')+'"><td>'+b+(!hasAny?'<span style="font-size:10px;color:var(--muted)"> (미입력)</span>':'')+'</td>'+cells+'<td><strong>'+(hasAny?tAct.toLocaleString():'—')+'</strong></td><td>'+(tr!=null?'<span class="pill '+pc(tr)+'">'+tr+'%</span>':'<span class="nd">—</span>')+'</td></tr>';
   }
-  document.getElementById('rank-grid').innerHTML = html;
+  document.getElementById('tbody').innerHTML=tbHtml;
 }
 
-function renderTable() {
-  document.getElementById('tbl-title').textContent = '12지부 × 5개 항목 (' + MONTHS[curMonth] + '까지)';
-  var thHtml = '<th>지부</th>';
-  for (var ii = 0; ii < ITEMS.length; ii++) {
-    var unitLabel = ITEMS[ii] === '회비납부' ? ' (만원)' : '';
-    thHtml += '<th>' + ITEMS[ii] + unitLabel + ' 실적</th><th>' + ITEMS[ii] + unitLabel + ' 연간목표</th><th>' + ITEMS[ii] + ' 달성률</th>';
-  }
-  thHtml += '<th>합산실적</th><th>전체달성률</th>';
-  document.getElementById('thead').innerHTML = thHtml;
+function renderAll(){renderKPI();renderTrend();renderBranchTrend();renderRankTables();renderTable();}
 
-  var tbHtml = '';
-  for (var bi = 0; bi < BRANCHES.length; bi++) {
-    var b = BRANCHES[bi];
-    var tAct = 0, tGoal = 0, hasAny = false;
-    var cells = '';
-    for (var ii2 = 0; ii2 < ITEMS.length; ii2++) {
-      var item = ITEMS[ii2];
-      var row  = DATA.find(function(d){ return d.branch === b && d.item === item; });
-      var act  = row ? getActual(row, curMonth) : null;
-      var goal = row ? row.annualGoal : 0;
-      var r    = rateOf(act, goal);
-      if (act != null) { tAct += act; tGoal += goal; hasAny = true; }
-      var rc = barColor(r);
-      cells += '<td>' + (act != null ? act.toLocaleString() : '<span class="nd">—</span>') + '</td>';
-      cells += '<td style="color:var(--slate)">' + goal.toLocaleString() + '</td>';
-      if (r != null) {
-        cells += '<td><div class="bar-c"><div class="bar-bg"><div class="bar-f" style="width:' + Math.min(r,100) + '%;background:' + rc + '"></div></div><span style="font-size:11px;font-weight:700;color:' + rc + ';min-width:34px">' + r + '%</span></div></td>';
-      } else {
-        cells += '<td><span class="nd">—</span></td>';
-      }
-    }
-    var tr = rateOf(hasAny ? tAct : null, tGoal);
-    var trBadge = tr != null ? '<span class="pill ' + pc(tr) + '">' + tr + '%</span>' : '<span class="nd">—</span>';
-    var opacity = hasAny ? '' : 'opacity:.45';
-    var branchLabel = b + (!hasAny ? '<span style="font-size:10px;color:var(--muted)"> (미입력)</span>' : '');
-    tbHtml += '<tr style="' + opacity + '"><td>' + branchLabel + '</td>' + cells
-      + '<td><strong>' + (hasAny ? tAct.toLocaleString() : '—') + '</strong></td>'
-      + '<td>' + trBadge + '</td>' + '<' + '/tr>';
-  }
-  document.getElementById('tbody').innerHTML = tbHtml;
-}
+document.querySelectorAll('#trend-tabs .tb').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#trend-tabs .tb').forEach(function(x){x.classList.remove('on');});b.classList.add('on');trendMode=b.dataset.v;renderTrend();});});
+document.querySelectorAll('#btrd-tabs .tb').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('#btrd-tabs .tb').forEach(function(x){x.classList.remove('on');});b.classList.add('on');bTrendBranchIdx=parseInt(b.dataset.v);renderBranchTrend();});});
 
-function renderAll() {
-  renderKPI();
-  renderTrend();
-  renderBranchTrend();
-  renderRankTables();
-  renderTable();
-}
+function findHeaderRow(rows){for(var i=0;i<Math.min(rows.length,10);i++){var r=rows[i]||[];if(r.some(function(c){return c&&c.toString().indexOf('지부')>=0;}))return i;}return -1;}
+var ITEM_KEYS2={'국내성도':['국내성도'],'해외성도':['해외성도'],'외부회원가입':['외부회원','외부외원'],'회비납부':['회비'],'정회원가입':['정회원']};
+function matchHeader(h,item,m){var t=(h||'').toString().replace(/[\s\(\)\n\r]/g,'').toLowerCase();var hit=ITEM_KEYS2[item].some(function(k){return t.indexOf(k.replace(/[\s\(\)]/g,'').toLowerCase())>=0;});if(!hit)return false;if(!m)return true;return t.indexOf(m.replace('월','')+'월')>=0||t.indexOf(m)>=0;}
 
-document.querySelectorAll('#trend-tabs .tb').forEach(function(b) {
-  b.addEventListener('click', function() {
-    document.querySelectorAll('#trend-tabs .tb').forEach(function(x){ x.classList.remove('on'); });
-    b.classList.add('on'); trendMode = b.dataset.v; renderTrend();
-  });
-});
-
-document.querySelectorAll('#btrd-tabs .tb').forEach(function(b) {
-  b.addEventListener('click', function() {
-    document.querySelectorAll('#btrd-tabs .tb').forEach(function(x){ x.classList.remove('on'); });
-    b.classList.add('on'); bTrendBranchIdx = parseInt(b.dataset.v); renderBranchTrend();
-  });
-});
-
-// 엑셀 업로드
-function showDebug(msg, type) {
-  var box = document.getElementById('debug-box');
-  if (!box) {
-    box = document.createElement('div');
-    box.id = 'debug-box';
-    box.style.cssText = 'background:#fef3c7;border:1px solid #fbbf24;border-radius:10px;padding:12px 16px;margin-bottom:20px;font-size:11px;color:#78350f;font-family:DM Mono,monospace;white-space:pre-wrap;max-height:300px;overflow:auto';
-    document.querySelector('main.main').insertBefore(box, document.querySelector('.sec'));
-  }
-  if (type==='ok')  box.style.cssText = box.style.cssText.replace(/background:[^;]+/,'background:#dcfce7').replace(/border:1px solid [^;]+/,'border:1px solid #4ade80').replace(/color:[^;]+/,'color:#14532d');
-  if (type==='err') box.style.cssText = box.style.cssText.replace(/background:[^;]+/,'background:#fee2e2').replace(/border:1px solid [^;]+/,'border:1px solid #f87171').replace(/color:[^;]+/,'color:#7f1d1d');
-  box.textContent = msg;
-}
-
-function findHeaderRow(rows) {
-  for (var i = 0; i < Math.min(rows.length, 10); i++) {
-    var r = rows[i] || [];
-    if (r.some(function(c){ return c && c.toString().indexOf('지부') >= 0; })) return i;
-  }
-  return -1;
-}
-
-function clean(s) { return (s || '').toString().replace(/[\s\(\)]/g,'').toLowerCase(); }
-
-var ITEM_KEYS2 = {
-  '국내성도':   ['국내성도','국내'],
-  '해외성도':   ['해외성도','해외'],
-  '외부회원가입': ['외부회원','외부외원','외부'],
-  '회비납부':   ['회비'],
-  '정회원가입': ['정회원']
-};
-
-function matchHeader(hdrText, itemName, monthName) {
-  var t = clean(hdrText);
-  var itemKeys  = ITEM_KEYS2[itemName] || [itemName];
-  var monthKeys = monthName ? [monthName, monthName.replace('월','')+'월'] : null;
-  var itemHit  = itemKeys.some(function(k){ return t.indexOf(clean(k)) >= 0; });
-  if (!itemHit) return false;
-  if (!monthKeys) return true;
-  return monthKeys.some(function(k){ return t.indexOf(clean(k)) >= 0; });
-}
-
-document.getElementById('file-input').addEventListener('change', function(e) {
-  var file = e.target.files[0];
-  if (!file) return;
-  showDebug('파일 읽는 중: ' + file.name);
-  var reader = new FileReader();
-  reader.onload = function(ev) {
-    var log = file.name + '\n';
-    try {
-      var wb = XLSX.read(new Uint8Array(ev.target.result), { type: 'array' });
-      var newGoals = {}, newActuals = {};
-
-      var gsName = wb.SheetNames.find(function(n){ return n.indexOf('목표') >= 0; });
-      if (gsName) {
-        var gr = XLSX.utils.sheet_to_json(wb.Sheets[gsName], { header: 1, defval: null });
-        var ghIdx = findHeaderRow(gr);
-        if (ghIdx >= 0) {
-          var gh = gr[ghIdx] || [];
-          var gbCol = gh.findIndex(function(h){ return h && h.toString().indexOf('지부') >= 0; });
-          if (gbCol >= 0) {
-            ITEMS.forEach(function(item) {
-              var gic = gh.findIndex(function(h){ return matchHeader(h, item, null); });
-              if (gic < 0) return;
-              gr.slice(ghIdx+1).forEach(function(r) {
-                if (r[gbCol] && r[gic] != null) {
-                  var b = r[gbCol].toString().trim();
-                  if (BRANCHES.indexOf(b) < 0) return;
-                  if (!newGoals[b]) newGoals[b] = {};
-                  newGoals[b][item] = Number(r[gic]) || 0;
-                }
-              });
-            });
-          }
-        }
-      }
-
-      var sName = wb.SheetNames.find(function(n){ return n.indexOf('실적') >= 0; }) || wb.SheetNames[0];
-      var raw = XLSX.utils.sheet_to_json(wb.Sheets[sName], { header: 1, defval: null });
-      var hIdx = findHeaderRow(raw);
-      if (hIdx < 0) { showDebug('헤더 행을 찾지 못했습니다.', 'err'); return; }
-      var hdr = raw[hIdx] || [];
-      var bCol = hdr.findIndex(function(h){ return h && h.toString().indexOf('지부') >= 0; });
-
-      var colMap = {};
-      ITEMS.forEach(function(item){
-        colMap[item] = {};
-        MONTHS.forEach(function(m, mi){
-          colMap[item][mi] = hdr.findIndex(function(h){ return matchHeader(h, item, m); });
-        });
-      });
-
-      raw.slice(hIdx+1).forEach(function(row) {
-        if (!row[bCol]) return;
-        var b = row[bCol].toString().trim();
-        if (BRANCHES.indexOf(b) < 0) return;
-        if (!newActuals[b]) newActuals[b] = {};
-        ITEMS.forEach(function(item) {
-          newActuals[b][item] = MONTHS.map(function(m, mi) {
-            var ci = colMap[item][mi];
-            return ci >= 0 && row[ci] != null && row[ci] !== '' ? Number(row[ci]) : null;
-          });
-        });
-      });
-
-      var filled = Object.keys(newActuals);
-      if (filled.length === 0) { showDebug('지부 실적이 매칭되지 않았습니다.', 'err'); return; }
-
-      DATA = buildData(Object.keys(newGoals).length ? newGoals : ANNUAL_GOALS, newActuals);
-      document.getElementById('status').textContent = file.name + ' — ' + filled.length + '개 지부 입력됨';
-
-      var monthFilled = new Array(12).fill(0);
-      BRANCHES.forEach(function(b){
-        if (!newActuals[b]) return;
-        for (var mi = 0; mi < 12; mi++) {
-          if (ITEMS.some(function(it){ return newActuals[b][it] && newActuals[b][it][mi] != null; })) monthFilled[mi]++;
-        }
-      });
-      var lastMonth = -1;
-      for (var i = 11; i >= 0; i--) if (monthFilled[i] > 0) { lastMonth = i; break; }
-      if (lastMonth >= 0) {
-        curMonth = lastMonth;
-        document.querySelectorAll('.mc').forEach(function(btn){
-          btn.classList.toggle('on', parseInt(btn.dataset.i) === curMonth);
-        });
-      }
-
+document.getElementById('file-input').addEventListener('change',function(e){
+  var file=e.target.files[0];if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(ev){
+    try{
+      var wb=XLSX.read(new Uint8Array(ev.target.result),{type:'array'});
+      var newGoals={},newActuals={};
+      var gsName=wb.SheetNames.find(function(n){return n.indexOf('목표')>=0;});
+      if(gsName){var gr=XLSX.utils.sheet_to_json(wb.Sheets[gsName],{header:1,defval:null});var ghIdx=findHeaderRow(gr);if(ghIdx>=0){var gh=gr[ghIdx]||[],gbCol=gh.findIndex(function(h){return h&&h.toString().indexOf('지부')>=0;});if(gbCol>=0){ITEMS.forEach(function(item){var gic=gh.findIndex(function(h){return matchHeader(h,item,null);});if(gic<0)return;gr.slice(ghIdx+1).forEach(function(r){if(r[gbCol]&&r[gic]!=null){var b=r[gbCol].toString().trim();if(BRANCHES.indexOf(b)<0)return;if(!newGoals[b])newGoals[b]={};newGoals[b][item]=Number(r[gic])||0;}});});}}}
+      var sName=wb.SheetNames.find(function(n){return n.indexOf('실적')>=0;})||wb.SheetNames[0];
+      var raw=XLSX.utils.sheet_to_json(wb.Sheets[sName],{header:1,defval:null});
+      var hIdx=findHeaderRow(raw);if(hIdx<0)return;
+      var hdr=raw[hIdx]||[],bCol=hdr.findIndex(function(h){return h&&h.toString().indexOf('지부')>=0;});
+      var colMap={};ITEMS.forEach(function(item){colMap[item]={};MONTHS.forEach(function(m,mi){colMap[item][mi]=hdr.findIndex(function(h){return matchHeader(h,item,m);});});});
+      raw.slice(hIdx+1).forEach(function(row){if(!row[bCol])return;var b=row[bCol].toString().trim();if(BRANCHES.indexOf(b)<0)return;if(!newActuals[b])newActuals[b]={};ITEMS.forEach(function(item){newActuals[b][item]=MONTHS.map(function(m,mi){var ci=colMap[item][mi];return ci>=0&&row[ci]!=null&&row[ci]!==''?Number(row[ci]):null;});});});
+      var filled=Object.keys(newActuals);if(filled.length===0)return;
+      DATA=buildData(Object.keys(newGoals).length?newGoals:ANNUAL_GOALS,newActuals);
+      document.getElementById('status').textContent=file.name+' — '+filled.length+'개 지부 입력됨';
+      var monthFilled=new Array(12).fill(0);BRANCHES.forEach(function(b){if(!newActuals[b])return;for(var mi=0;mi<12;mi++){if(ITEMS.some(function(it){return newActuals[b][it]&&newActuals[b][it][mi]!=null;}))monthFilled[mi]++;}});
+      var lastMonth=-1;for(var i=11;i>=0;i--)if(monthFilled[i]>0){lastMonth=i;break;}
+      if(lastMonth>=0){curMonth=lastMonth;document.querySelectorAll('.mc').forEach(function(btn){btn.classList.toggle('on',parseInt(btn.dataset.i)===curMonth);});}
       renderAll();
-      showDebug('✅ 반영 완료! 기준월: ' + MONTHS[curMonth], 'ok');
-    } catch(err) {
-      showDebug('오류: ' + err.message, 'err');
-    }
+    }catch(err){console.error(err);}
   };
   reader.readAsArrayBuffer(file);
 });
 
-document.getElementById('dl-btn').addEventListener('click', function() {
-  var hdr = ['지부'];
-  for (var ii = 0; ii < ITEMS.length; ii++) hdr.push(ITEMS[ii]+'_실적', ITEMS[ii]+'_연간목표', ITEMS[ii]+'_달성률');
-  hdr.push('합산실적', '전체달성률');
-  var rows = [hdr.join(',')];
-  for (var bi = 0; bi < BRANCHES.length; bi++) {
-    var b = BRANCHES[bi];
-    var tA = 0, tG = 0, ha = false;
-    var cells = [];
-    for (var ii2 = 0; ii2 < ITEMS.length; ii2++) {
-      var row = DATA.find(function(d){ return d.branch === b && d.item === ITEMS[ii2]; });
-      var act = row ? getActual(row, curMonth) : null;
-      var goal = row ? row.annualGoal : 0;
-      var r = rateOf(act, goal);
-      if (act != null) { tA += act; tG += goal; ha = true; }
-      cells.push(act != null ? act : '', goal, r != null ? r+'%' : '');
-    }
-    var tr2 = rateOf(ha ? tA : null, tG);
-    rows.push([b].concat(cells).concat([ha ? tA : '', tr2 != null ? tr2+'%' : '']).join(','));
-  }
-  var a = document.createElement('a');
-  a.href = 'data:text/csv;charset=utf-8,\uFEFF' + encodeURIComponent(rows.join('\n'));
-  a.download = '지부실적_' + MONTHS[curMonth] + '.csv';
-  a.click();
+document.getElementById('dl-btn').addEventListener('click',function(){
+  var hdr=['지부'];for(var ii=0;ii<ITEMS.length;ii++)hdr.push(ITEMS[ii]+'_실적',ITEMS[ii]+'_연간목표',ITEMS[ii]+'_달성률');hdr.push('합산실적','전체달성률');
+  var rows=[hdr.join(',')];
+  for(var bi=0;bi<BRANCHES.length;bi++){var b=BRANCHES[bi],tA=0,tG=0,ha=false,cells=[];for(var ii2=0;ii2<ITEMS.length;ii2++){var row=DATA.find(function(d){return d.branch===b&&d.item===ITEMS[ii2];});var act=row?getActual(row,curMonth):null,goal=row?row.annualGoal:0,r=rateOf(act,goal);if(act!=null){tA+=act;tG+=goal;ha=true;}cells.push(act!=null?act:'',goal,r!=null?r+'%':'');}var tr2=rateOf(ha?tA:null,tG);rows.push([b].concat(cells).concat([ha?tA:'',tr2!=null?tr2+'%':'']).join(','));}
+  var a=document.createElement('a');a.href='data:text/csv;charset=utf-8,\uFEFF'+encodeURIComponent(rows.join('\n'));a.download='지부실적_'+MONTHS[curMonth]+'.csv';a.click();
 });
+document.getElementById('sort-rate').addEventListener('click',function(){rankSortMode='rate';document.getElementById('sort-rate').classList.add('on');document.getElementById('sort-act').classList.remove('on');renderRankTables();});
+document.getElementById('sort-act').addEventListener('click',function(){rankSortMode='act';document.getElementById('sort-act').classList.add('on');document.getElementById('sort-rate').classList.remove('on');renderRankTables();});
 
-document.getElementById('sort-rate').addEventListener('click', function() {
-  rankSortMode = 'rate';
-  document.getElementById('sort-rate').classList.add('on');
-  document.getElementById('sort-act').classList.remove('on');
-  renderRankTables();
-});
-document.getElementById('sort-act').addEventListener('click', function() {
-  rankSortMode = 'act';
-  document.getElementById('sort-act').classList.add('on');
-  document.getElementById('sort-rate').classList.remove('on');
-  renderRankTables();
-});
-
-buildMonthChips();
-renderAll();
+buildMonthChips();renderAll();
 </script>
 </body>
 </html>
